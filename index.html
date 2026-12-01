@@ -2,7 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#04283d">
 <title>مجلة الطاقة النووية - العدد الرابع والعشرون - أكتوبر 2026 - هيئة المحطات النووية لتوليد الكهرباء</title>
 <style>
 :root{--blue:#04496a;--blue2:#063b57;--deep:#04283d;--gold:#ed1c24;--gold2:#bfe3f7;--cream:#fdf1e0;--topH:66px;--botH:54px}
@@ -128,7 +129,7 @@ html,body{height:100%;overflow:hidden;background:var(--blue);color:#fff;font-fam
 #spMute{background:rgba(4,40,61,.55);color:#fff}
 #spMute:hover{background:rgba(4,40,61,.85)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
-@media (max-width:900px){#center{grid-column:2}#stage{grid-template-columns:0 1fr 0}#rightpanel,#leftpanel{display:none}.btn .t{display:none}#top .issue b{font-size:16px}}
+@media (max-width:900px){#stage{grid-template-columns:0 1fr 0}#center{grid-column:2}#rightpanel,#leftpanel{display:none}.btn .t{display:none}#top .issue b{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.live .ov,.live .ov img,.live .ov::after{animation:none!important}}
 #book{touch-action:pan-y;cursor:pointer}
 html.spl .live *,html.spl .live *::after{animation-play-state:paused!important}
@@ -184,7 +185,47 @@ a.hot:hover,a.hot:focus-visible{background:rgba(237,28,36,.22);box-shadow:0 0 0 
 @media (max-width:1700px){#top{gap:7px;padding:0 10px}.btn{padding:0 10px;gap:6px;font-size:13px}.vol{width:54px}}
 
 .rp-home{display:block;text-align:center;font-size:12px;color:#bfe3f7;text-decoration:none;margin-top:8px;opacity:.9}.rp-home:hover{text-decoration:underline}
-#rightpanel a.rp-home{position:absolute;top:calc(60% + 52px);left:calc(50% - 1.3vw);width:min(84%,13.5vw);transform:translateX(-50%);margin:0;font-size:12px;color#bfe3f7;text-align:center}#rightpanel a.rp-home:hover{transform:translateX(-50%);filter:none;text-decoration:underline}.live.ovp img.base{animation:txtin .7s ease-out both}</style>
+#rightpanel a.rp-home{position:absolute;top:calc(60% + 52px);left:calc(50% - 1.3vw);width:min(84%,13.5vw);transform:translateX(-50%);margin:0;font-size:12px;color#bfe3f7;text-align:center}#rightpanel a.rp-home:hover{transform:translateX(-50%);filter:none;text-decoration:underline}.live.ovp img.base{animation:txtin .7s ease-out both}
+/* ===== mobile mode (html.m): set by device detection, desktop untouched ===== */
+.btn.mnav,.btn.mbtn,#mmenu{display:none}
+html.m{--topH:48px;--botH:48px}
+html.m #top{padding:0 10px;gap:8px;padding-top:env(safe-area-inset-top)}
+html.m #top .brand img{height:34px}
+html.m #top .issue{margin:0;padding-inline-start:8px;gap:6px}
+html.m #top .issue span,html.m #top .issue i{display:none}
+html.m #top .issue b{font-size:15px}
+html.m #top .btn .t{display:none}
+html.m #top .btn{width:42px;padding:0;justify-content:center}
+html.m .btn.mbtn,html.m .btn.mnav{display:inline-flex}
+html.m .btn.mnav{width:46px;padding:0;justify-content:center;height:36px}
+html.m .btn.mnav[disabled]{opacity:.3;pointer-events:none}
+html.m #bot{gap:12px}
+html.m #bot .pgno{min-width:120px}
+html.m #stage{grid-template-columns:0 1fr 0}
+html.m #rightpanel,html.m #leftpanel{display:none}
+html.m #center{grid-column:2;overflow:hidden;width:100vw}
+html.m #book{flex:none;transition:opacity .15s;perspective:none}
+html.m #shadow,html.m #spine,html.m .nav{display:none}
+html.m .slot{box-shadow:none!important}
+html.m #tocMenu{max-height:70vh;overflow:auto;min-width:0;width:calc(100vw - 16px);left:8px;right:auto!important}
+html.m #splash .spCard{padding:20px 20px}
+html.m #splash img.spLogo{height:72px}
+html.m #splash h1{font-size:26px}
+html.m #splash .spSub{font-size:16px}
+html.m #splash p{font-size:14px;line-height:1.8;margin-bottom:18px}
+html.m #splash button{padding:12px 24px;font-size:16px}
+html.m #mmenu{position:fixed;z-index:70;top:calc(var(--topH) + 6px);left:8px;right:8px;max-height:calc(100% - var(--topH) - var(--botH) - 16px);overflow:auto;background:#05324c;border:2px solid var(--gold);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.6);padding:10px}
+html.m #mmenu.open{display:block}
+#mmenu .btn{display:flex;width:100%;height:46px;margin-bottom:8px;border-radius:12px;justify-content:flex-start;text-decoration:none;padding:0 14px}
+#mmenu .btn .t{display:inline}
+#mmenu .volw{display:flex;width:100%;gap:10px;margin-bottom:10px;padding:0 6px;font-size:14px}
+#mmenu .volw::before{content:attr(title);order:3;min-width:120px;color:#fff}
+#mmenu .volw svg{order:1;width:18px;height:18px}
+#mmenu .vol{order:2;flex:1;width:auto}
+#mmenu .jrow{display:flex;gap:8px;align-items:center;margin-bottom:8px;color:#fff;font-size:14px}
+#mmenu input#jump{flex:1;width:auto;height:40px;border-radius:20px;border:1.5px solid var(--gold);background:#fff;color:#04283d;text-align:center;font:700 16px inherit}
+#mmenu .go{width:auto;height:40px;margin:0}
+</style>
 </head>
 <body>
 <div id="bg">
@@ -213,7 +254,9 @@ a.hot:hover,a.hot:focus-visible{background:rgba(237,28,36,.22);box-shadow:0 0 0 
  <button class="btn" id="bMute" aria-label="كتم الصوت"><svg viewBox="0 0 24 24" id="icMute"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span class="t" id="tMute">كتم الصوت</span></button>
  <span class="volw" title="مستوى التعليق الصوتي"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg><input class="vol" id="vNarr" type="range" min="0" max="100" value="100" aria-label="مستوى صوت التعليق"></span>
  <button class="btn" id="bFull" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M5 5h5V3H3v7h2zm9-2v2h5v5h2V3zm5 16h-5v2h7v-7h-2zM5 14H3v7h7v-2H5z"/></svg><span class="t">ملء الشاشة</span></button>
+ <button class="btn mbtn" id="bMenu" aria-label="القائمة" aria-haspopup="true"><svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
 </header>
+<div id="mmenu" role="menu" aria-label="القائمة"><div id="mmItems"></div><div class="jrow" id="mmJump"></div><a class="btn" href="https://nppa.gov.eg/contactus" target="_blank" rel="noopener"><span class="t">اتصل بنا - الخط الساخن 15827</span></a><a class="btn" href="https://nppa.gov.eg/" target="_blank" rel="noopener"><span class="t">موقع الهيئة</span></a><button class="btn" id="mHome"><span class="t">الغلاف</span></button></div>
 
 <main id="stage">
  <aside id="rightpanel">
@@ -233,7 +276,9 @@ a.hot:hover,a.hot:focus-visible{background:rgba(237,28,36,.22);box-shadow:0 0 0 
 
 <footer id="bot">
  <div id="progress"></div>
+ <button class="btn mnav" id="mPrev" aria-label="الصفحة السابقة"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round"><path d="M9 5l7 7-7 7"/></svg></button>
  <span class="pgno" id="pgno"></span>
+ <button class="btn mnav" id="mNext" aria-label="الصفحة التالية"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round"><path d="M15 5l-7 7 7 7"/></svg></button>
  <label for="jump">انتقل إلى صفحة</label><input id="jump" type="number" min="1" max="26" inputmode="numeric">
  <button class="btn go" id="bGo">انتقال</button>
 </footer>
@@ -268,6 +313,7 @@ const Rv=s=>s===0?0:2*s, Lv=s=>s===0?1:2*s+1;   /* RTL: cover alone on the left;
 const spreadOf=v=>v<=1?0:Math.floor(v/2);
 const $=id=>document.getElementById(id);
 const book=$('book'),pl=$('pl'),pr=$('pr');
+let M=false, mv=1;
 let s=0, busy=false, muted=false, musicOn=false, musicTouched=false;
 const narr=new Audio(); narr.preload='auto';
 let nState='idle', nPage=0, nAuto=true;   // idle | playing | paused
@@ -276,8 +322,11 @@ const pad=n=>String(n).padStart(3,'0');
 const NARR=window.NARR||{}; let nPart=0;
 
 /* ---------- sizing ---------- */
+function place(){ if(!M) return; book.style.transform='translateX('+((mv%2===0?-1:1)*book.offsetWidth/4)+'px)'; }
 function size(){
-  const c=$('center'); const w=c.clientWidth-110, h=c.clientHeight-30;
+  const c=$('center');
+  if(M){ const r1=454.5/615.75; const pw=Math.min(c.clientWidth,c.clientHeight*r1); book.style.width=(2*pw)+'px'; book.style.height=(pw/r1)+'px'; place(); return; }
+  book.style.transform=''; const w=c.clientWidth-110, h=c.clientHeight-30;
   const ratio=2*454.5/615.75;
   let bw=Math.min(w,h*ratio), bh=bw/ratio;
   book.style.width=bw+'px'; book.style.height=bh+'px';
@@ -302,7 +351,7 @@ function makePage(n,live,cover){
   if(n===6&&live){ [[125, 215, 7], [217, 292, 8], [295, 378, 9], [380, 460, 10], [463, 550, 11], [553, 635, 12], [640, 715, 13], [722, 800, 14], [805, 875, 16], [878, 950, 18], [955, 1030, 21], [1035, 1100, 23], [1105, 1170, 24]].forEach(([y0,y1,t])=>{
     const h=document.createElement('a'); h.className='hot'; h.href='#'; h.title='انتقال إلى الصفحة '+(t-1);
     h.style.cssText=`left:21%;width:58%;top:${y0/1244*100}%;height:${(y1-y0)/1244*100}%`;
-    h.onclick=ev=>{ev.preventDefault();ev.stopPropagation();go(spreadOf(VP.indexOf(t)+1));};
+    h.onclick=ev=>{ev.preventDefault();ev.stopPropagation();goV(VP.indexOf(t)+1);};
     d.appendChild(h); }); }
   return d;
 }
@@ -310,6 +359,7 @@ function setSlot(slot,n,live){slot.replaceChildren(makePage(n,live));}
 function render(live){ setSlot(pl,pg(Lv(s)),live); setSlot(pr,pg(Rv(s)),live); ui(); preload(); }
 function preload(){ for(const k of [pg(Lv(s+1)),pg(Rv(s+1)),pg(Lv(s-1)),pg(Rv(s-1))]){ if(k>=1){const i=new Image();i.src='pages/p'+pad(k)+'.webp';} } }
 function ui(){
+  if(M){ $('pgno').textContent=(mv===1?'الغلاف':'صفحة '+mv)+' من '+N; $('progress').style.width=(mv/N*100)+'%'; $('mPrev').disabled=mv<=1; $('mNext').disabled=mv>=N; return; }
   book.classList.toggle('closed',s===0||pg(Rv(s))===0); book.classList.toggle('endpg',Lv(s)>N);
   const vs=[Rv(s),Lv(s)].filter(v=>v>=1&&v<=N);
   $('pgno').textContent=(s===0?'الغلاف':'الصفحتان '+Math.min(...vs)+' - '+Math.max(...vs))+' من '+N;
@@ -321,7 +371,15 @@ function ui(){
 document.querySelectorAll('.rp-home,.rp-start').forEach(e=>e.addEventListener('click',ev=>{ev.preventDefault();go(0);}));
 /* ---------- flip ---------- */
 function playPaper(){ if(muted) return; try{paper.currentTime=0;paper.volume=.7;paper.play().catch(()=>{});}catch(e){} }
+function mgo(v,fromNarr){
+  v=Math.max(1,Math.min(N,v)); if(busy||v===mv) return Promise.resolve();
+  busy=true; const wasPlaying=nState==='playing'; if(!fromNarr) resetNarr(wasPlaying);
+  playPaper(); book.style.opacity=0;
+  return new Promise(res=>setTimeout(()=>{ mv=v; s=spreadOf(v); render(true); place(); book.style.opacity=1; busy=false; res(); },170));
+}
+function goV(v){ return M?mgo(v):go(spreadOf(v)); }
 function go(ns,fromNarr){
+  if(M) return mgo(ns===0?1:2*ns,fromNarr);
   if(busy||ns<0||ns>LAST||ns===s) return Promise.resolve();
   busy=true; const dirNext=(s===0)?false:(ns===0?true:ns<s);   /* RTL paper motion: forward = left page lifts and falls to the right; back = right page falls to the left */
   const wasPlaying=nState==='playing';
@@ -347,7 +405,7 @@ function go(ns,fromNarr){
 $('navL').onclick=()=>go(s+1);
 $('navR').onclick=()=>go(s-1);
 $('bGo').onclick=jump; $('jump').addEventListener('keydown',e=>{if(e.key==='Enter')jump();});
-function jump(){ const v=parseInt($('jump').value,10); if(!v||v<1||v>N){toast('اكتب رقم صفحة من 1 إلى '+N);return;} go(spreadOf(v)); }
+function jump(){ const v=parseInt($('jump').value,10); if(!v||v<1||v>N){toast('اكتب رقم صفحة من 1 إلى '+N);return;} goV(v); }
 addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT'||$('splash')) return;
   if(e.key==='ArrowLeft') go(s+1); else if(e.key==='ArrowRight') go(s-1);
@@ -385,10 +443,24 @@ function dragEnd(d){
 book.addEventListener('pointerdown',e=>{ if(busy||$('splash')) return; px=e.clientX;pt=Date.now();moved=false;drg=null; });
 addEventListener('pointermove',e=>{ if(px===null) return; const dx=e.clientX-px;
   if(Math.abs(dx)>8) moved=true;
+  if(M) return;
   if(!drg&&Math.abs(dx)>8){ drg=dragStart(dx>0?1:-1); if(!drg){ return; } }
   if(drg){ const k=(drg.dir>0?dx:-dx)/(book.getBoundingClientRect().width*0.7); dragSet(drg,Math.max(0,Math.min(1,k))*180); }
 });
 addEventListener('pointerup',e=>{ if(px===null)return; const dx=e.clientX-px; px=null;
+  if(M){ if(!book.contains(e.target)) return;
+    if(Math.abs(dx)>45){ mgo(mv+(dx>0?1:-1)); return; }
+    if(moved) return;
+    if(e.target.closest&&e.target.closest('.hot')) return;
+    if(mv===1){ mgo(2); return; }
+    const slot=mv%2===0?pr:pl, r=slot.getBoundingClientRect(), fx=e.clientX-r.left, fy=e.clientY-r.top;
+    const E=Math.min(76,r.width*0.14);
+    if(fy>r.height*0.75||fx<E||fx>r.width-E||fy<E){ mgo(mv+(fx>r.width/2?1:-1)); return; }
+    const p=pg(mv); if(!p||p===26||!NARR[p]) return;
+    if(nPage===p&&nState==='playing'){ narr.pause(); nState='paused'; narrUI(); }
+    else if(nPage===p&&nState==='paused'&&narr.src){ nState='playing'; narrUI(); narr.play().catch(()=>{}); }
+    else { narr.pause(); playPage(p,true); }
+    return; }
   if(drg){ const d=drg; drg=null; dragEnd(d); return; }
   if(moved||!book.contains(e.target)) return;
   if(e.target.closest&&e.target.closest('.hot')) return;
@@ -447,11 +519,12 @@ const TOC=[["الغلاف", "", 1], ["كلمة فخامة رئيس الجمهو�
 const tm=$('tocMenu');
 TOC.forEach((t,i)=>{ if(i===6){tm.appendChild(document.createElement('hr'));}
   const b=document.createElement('button'); b.setAttribute('role','menuitem'); b.innerHTML='<span>'+t[0]+'</span><span class="n">'+t[1]+'</span>';
-  b.onclick=()=>{ tm.classList.remove('open'); const v=VP.indexOf(t[2])+1; go(spreadOf(v)); }; tm.appendChild(b); });
+  b.onclick=()=>{ tm.classList.remove('open'); const v=VP.indexOf(t[2])+1; goV(v); }; tm.appendChild(b); });
 $('bToc').onclick=e=>{ e.stopPropagation(); const r=$('bToc').getBoundingClientRect(); tm.style.right=Math.max(8,innerWidth-r.right)+'px'; tm.classList.toggle('open'); };
 addEventListener('pointerdown',e=>{ if(!tm.contains(e.target)&&e.target!==$('bToc')&&!$('bToc').contains(e.target)) tm.classList.remove('open'); },true);
 addEventListener('keydown',e=>{ if(e.key==='Escape') tm.classList.remove('open'); });
-function pagesOfSpread(){const a=[pg(Rv(s)),pg(Lv(s))].filter(p=>p>0&&p!==26); if(a.length===2&&(window.FIRST||[]).includes(a[1])) a.reverse(); return a;}
+function pagesOfSpread(){ if(M){ const p=pg(mv); return (p>0&&p!==26)?[p]:[]; }
+ const a=[pg(Rv(s)),pg(Lv(s))].filter(p=>p>0&&p!==26); if(a.length===2&&(window.FIRST||[]).includes(a[1])) a.reverse(); return a;}
 function narrUI(){
   const p=nState==='playing';
   $('bNarr').classList.toggle('on',p);
@@ -465,7 +538,7 @@ function resetNarr(keepPlaying){
   if(keepPlaying){ setTimeout(()=>startNarrSpread(),1000); }
 }
 function startNarrSpread(){
-  const ps=pagesOfSpread(); playPage(ps[0]);
+  const ps=pagesOfSpread(); if(ps.length) playPage(ps[0]);
 }
 let curFile=null, errN=0, cands=[];
 function setNarrSrc(f){ curFile=f; errN=0; const z=(window.ZIPOF||{})[f]||1; cands=['audio/','audio_'+z+'/audio/','audio_'+z+'/','audio_'+z+'/audio_'+z+'/']; narr.src=cands[0]+f+'.mp3'; }
@@ -479,6 +552,7 @@ function playPage(p,byClick){
 }
 narr.addEventListener('ended',async()=>{
   if(NARR[nPage]&&nPart<NARR[nPage].length-1){ nPart++; setNarrSrc(NARR[nPage][nPart]); narr.play().catch(()=>{}); return; }
+  if(M){ if(nAuto&&mv<N){ nState='playing'; await mgo(mv+1,true); if(pagesOfSpread().length) startNarrSpread(); else { nState='idle'; nPage=0; narrUI(); } } else { nState='idle'; nPage=0; narrUI(); } return; }
   const ps=pagesOfSpread(); const i=ps.indexOf(nPage);
   if(i>=0&&i<ps.length-1){ playPage(ps[i+1]); return; }
   if(nAuto&&s<LAST){ nState='playing'; await go(s+1,true); startNarrSpread(); }
@@ -492,9 +566,26 @@ function toggleNarr(){
 $('bNarr').onclick=toggleNarr;
 $('bFull').onclick=()=>{ if(!document.fullscreenElement) document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); else document.exitFullscreen(); };
 
-{const q=parseInt(new URLSearchParams(location.search).get('p'),10); if(q>0&&q<=N) s=spreadOf(q);} size(); render(true); narrUI(); setMusic(false);
+/* ---------- device detection ---------- */
+const mq=matchMedia('(max-width:900px), (pointer:coarse) and (max-height:500px)');
+const MOVE=['bNarr','bMusic','vMusic','bMute','vNarr','bFull','jlab','jump','bGo'].map(id=>{ let n=id==='vMusic'||id==='vNarr'?$(id).parentNode:(id==='jlab'?document.querySelector('label[for=jump]'):$(id)); return [n,n.parentNode,n.nextSibling,id]; });
+function applyMode(){
+  const on=mq.matches; if(on===M) return; M=on; document.documentElement.classList.toggle('m',on);
+  if(on){ MOVE.forEach(([n,,,id])=>{ (['jlab','jump','bGo'].includes(id)?$('mmJump'):$('mmItems')).appendChild(n); }); mv=s===0?1:2*s; if(mv>N) mv=N; }
+  else { MOVE.slice().reverse().forEach(([n,par,nx])=>par.insertBefore(n,nx)); $('mmenu').classList.remove('open'); }
+  book.style.opacity=''; size(); ui();
+}
+$('bMenu').onclick=e=>{ e.stopPropagation(); $('tocMenu').classList.remove('open'); $('mmenu').classList.toggle('open'); };
+addEventListener('pointerdown',e=>{ const m=$('mmenu'); if(m.classList.contains('open')&&!m.contains(e.target)&&!$('bMenu').contains(e.target)) m.classList.remove('open'); },true);
+$('mHome').onclick=()=>{ $('mmenu').classList.remove('open'); goV(1); };
+$('mPrev').onclick=()=>mgo(mv-1); $('mNext').onclick=()=>mgo(mv+1);
+$('bGo').addEventListener('click',()=>{ if(M) $('mmenu').classList.remove('open'); });
+$('bToc').addEventListener('click',()=>$('mmenu').classList.remove('open'));
+if(!document.fullscreenEnabled&&!document.webkitFullscreenEnabled) $('bFull').style.display='none';
+mq.addEventListener?mq.addEventListener('change',applyMode):mq.addListener(applyMode);
+{const q=parseInt(new URLSearchParams(location.search).get('p'),10); if(q>0&&q<=N){ s=spreadOf(q); mv=q; window.__q=q; }} applyMode(); if(window.__q&&M) mv=window.__q; size(); render(true); narrUI(); setMusic(false);
 if(new URLSearchParams(location.search).get('flip')){setTimeout(()=>go(s+1),300);}
-window.__nppa={go:(n)=>go(spreadOf(n)),state:()=>({s,nState,nPage}),spreadPages:(k)=>{const o=s;s=k;const r=pagesOfSpread();s=o;return r;},LAST,VP,narrSrc:()=>narr.src,play:playPage,narr};
+window.__nppa={go:(n)=>goV(n),state:()=>({s,nState,nPage}),spreadPages:(k)=>{const o=s;s=k;const r=pagesOfSpread();s=o;return r;},LAST,VP,narrSrc:()=>narr.src,play:playPage,narr};
 })();
 </script>
 </body>
